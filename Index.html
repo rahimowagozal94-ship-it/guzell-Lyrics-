@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nocturne Lyrics — Billie Eilish & Kişisel Arşiv</title>
+  <style>
+    :root {
+      --bg-primary: #090a0f;
+      --bg-secondary: #12151f;
+      --bg-card: rgba(22, 26, 38, 0.72);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --neon-green: #4ade80;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at 15% 15%, #162033 0%, var(--bg-primary) 55%),
+                  radial-gradient(circle at 85% 85%, #11241e 0%, var(--bg-primary) 60%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(9, 10, 15, 0.75);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1.1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--neon-green);
+      box-shadow: 0 0 14px var(--neon-green);
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex: 1;
+      max-width: 520px;
+      justify-content: flex-end;
+    }
+
+    input[type="search"] {
+      width: 100%;
+      max-width: 280px;
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="search"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .btn-add {
+      padding: 0.6rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .btn-add:hover {
+      background: var(--accent);
+      color: #090a0f;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (max-width: 820px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .song-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .song-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .song-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .song-card.active {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(22, 26, 38, 0.85));
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .song-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .song-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .lyrics-viewer {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 2.25rem;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      min-height: 460px;
+    }
+
+    .viewer-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--neon-green);
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.25);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .viewer-title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+    }
+
+    .viewer-artist {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .theme-box {
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--accent);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      color: #d1d5db;
+      font-size: 0.92rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .lyrics-text {
+      white-space: pre-line;
+      font-size: 1.12rem;
+      line-height: 1.95;
+      color: #f9fafb;
+      letter-spacing: 0.01em;
+    }
+
+    .google-link {
+      display: inline-block;
+      margin-top: 1.75rem;
+      font-size: 0.88rem;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--accent);
+      padding-bottom: 2px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #131722;
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 480px;
+      padding: 1.75rem;
+    }
+
+    .modal h2 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-primary);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .form-group textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .btn-secondary {
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #090a0f;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>NOCTURNE LYRICS</h1>
+    </div>
+    <div class="controls">
+      <input type="search" id="searchInput" placeholder="Şarkı veya sanatçı ara..." />
+      <button class="btn-add" id="openModalBtn">+ Yeni Şarkı Ekle</button>
+    </div>
+  </header>
+
+  <main>
+    <aside class="song-list" id="songList"></aside>
+    <section class="lyrics-viewer" id="lyricsViewer"></section>
+  </main>
+
+  <!-- Yeni Şarkı Ekleme Penceresi -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h2>Yeni Şarkı Sözü Ekle</h2>
+      <form id="addSongForm">
+        <div class="form-group">
+          <label for="titleInput">Şarkı Adı</label>
+          <input type="text" id="titleInput" required placeholder="Örn: Chihiro veya Kendi Şarkım" />
+        </div>
+        <div class="form-group">
+          <label for="artistInput">Sanatçı</label>
+          <input type="text" id="artistInput" required placeholder="Örn: Billie Eilish" />
+        </div>
+        <div class="form-group">
+          <label for="noteInput">Kısa Not / Tema (İsteğe Bağlı)</label>
+          <input type="text" id="noteInput" placeholder="Şarkının ruhu veya kısa açıklaması..." />
+        </div>
+        <div class="form-group">
+          <label for="lyricsInput">Şarkı Sözleri</label>
+          <textarea id="lyricsInput" required placeholder="Sözleri buraya yapıştır veya yaz..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="closeModalBtn">Vazgeç</button>
+          <button type="submit" class="btn-primary">Siteye Ekle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const defaultSongs = [
+      {
+        id: 1,
+        title: "BIRDS OF A FEATHER",
+        artist: "Billie Eilish",
+        album: "HIT ME HARD AND SOFT (2024)",
+        theme: "Koşulsuz ve ömür boyu süren derin bir bağlılığı, ayrılık fikrine bile katlanamayan yoğun bir sevgiyi anlatır.",
+        excerpt: "I want you to stay\n'Til I'm in the grave\n'Til I rot away, dead and buried\n'Til I'm in the casket you carry",
+        isPreset: true
+      },
+      {
+        id: 2,
+        title: "bad guy",
+        artist: "Billie Eilish",
+        album: "WHEN WE ALL FALL ASLEEP, WHERE DO WE GO? (2019)",
+        theme: "Karanlık mizah ve özgüvenle kalıpları tersine çeviren, alaycı ve enerjik bir karakter portresi çizer.",
+        excerpt: "White shirt now red, my bloody nose\nSleepin', you're on your tippy toes\nCreepin' around like no one knows\nThink you're so criminal",
+        isPreset: true
+      },
+      {
+        id: 3,
+        title: "lovely (with Khalid)",
+        artist: "Billie Eilish & Khalid",
+        album: "Single (2018)",
+        theme: "İçsel karanlık ve yalnızlık hissiyle başa çıkma çabasını, melankolik ve atmosferik bir dille işler.",
+        excerpt: "Thought I found a way\nThought I found a way out (found)\nBut you never go away (never go away)\nSo I guess I gotta stay now",
+        isPreset: true
+      }
+    ];
+
+    const savedCustomSongs = JSON.parse(localStorage.getItem("customSongs") || "[]");
+    let songs = [...defaultSongs, ...savedCustomSongs];
+    let selectedId = songs[0].id;
+
+    const songListEl = document.getElementById("songList");
+    const lyricsViewerEl = document.getElementById("lyricsViewer");
+    const searchInputEl = document.getElementById("searchInput");
+
+    function renderList(filter = "") {
+      const query = filter.toLowerCase();
+      const filtered = songs.filter(
+        s => s.title.toLowerCase().includes(query) || s.artist.toLowerCase().includes(query)
+      );
+
+      songListEl.innerHTML = filtered.map(song => `
+        <div class="song-card ${song.id === selectedId ? "active" : ""}" onclick="selectSong(${song.id})">
+          <div class="song-title">${song.title}</div>
+          <div class="song-meta">
+            <span>${song.artist}</span>
+            <span>${song.isPreset ? "Arşiv" : "Senin Eklediğin"}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderViewer() {
+      const song = songs.find(s => s.id === selectedId) || songs[0];
+      if (!song) return;
+
+      const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(song.artist + " " + song.title + " lyrics")}`;
+
+      lyricsViewerEl.innerHTML = `
+        <span class="viewer-badge">${song.album || "Kişisel Koleksiyon"}</span>
+        <h2 class="viewer-title">${song.title}</h2>
+        <p class="viewer-artist">${song.artist}</p>
+        ${song.theme ? `<div class="theme-box">${song.theme}</div>` : ""}
+        <div class="lyrics-text">${song.excerpt}</div>
+        ${song.isPreset ? `<a class="google-link" href="${googleSearchUrl}" target="_blank" rel="noopener">Tam sözleri Google'da görüntüle ↗</a>` : ""}
+      `;
+    }
+
+    window.selectSong = function(id) {
+      selectedId = id;
+      renderList(searchInputEl.value);
+      renderViewer();
+    };
+
+    searchInputEl.addEventListener("input", (e) => {
+      renderList(e.target.value);
+    });
+
+    // Modal Kontrolleri
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    document.getElementById("openModalBtn").addEventListener("click", () => modalBackdrop.classList.add("open"));
+    document.getElementById("closeModalBtn").addEventListener("click", () => modalBackdrop.classList.remove("open"));
+
+    document.getElementById("addSongForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const newSong = {
+        id: Date.now(),
+        title: document.getElementById("titleInput").value.trim(),
+        artist: document.getElementById("artistInput").value.trim(),
+        theme: document.getElementById("noteInput").value.trim(),
+        excerpt: document.getElementById("lyricsInput").value.trim(),
+        isPreset: false
+      };
+
+      savedCustomSongs.push(newSong);
+      localStorage.setItem("customSongs", JSON.stringify(savedCustomSongs));
+      songs = [...defaultSongs, ...savedCustomSongs];
+      selectedId = newSong.id;
+
+      e.target.reset();
+      modalBackdrop.classList.remove("open");
+      renderList(searchInputEl.value);
+      renderViewer();
+    });
+
+    renderList();
+    renderViewer();
+  </script>
+</body>
+  </html>
